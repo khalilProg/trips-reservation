@@ -258,7 +258,7 @@ $guides=$PortfolioC->read();
                             $volntaireC = new VolontaireC();
                         ?>
                             
-                            <a href="toPortfolio.php?id=<?=$guide['id_portfolio']?>">
+                            <a href="toPortfolio.php?id=<?=$guide['id_volontaire']?>">
                                 <div class="team-block-wrap">
                                     <div class="team-block-info d-flex flex-column">
                                         <div class="d-flex mt-auto mb-3">

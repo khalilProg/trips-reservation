@@ -22,6 +22,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['user_id'] = $user['id'];
 
         $nextPage = $user['type'] === 'admin' ? '../BackOffice/pages/ReservationDashboard.php' : 'index.php';
+        if (($_GET['return'] ?? '') === 'donation') {
+            $nextPage = 'donation.php';
+        }
         if ($booking) {
             $nextPage = 'reservation.php?destination='.rawurlencode($destination);
         }

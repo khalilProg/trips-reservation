@@ -62,7 +62,7 @@ $p = new Portfolio(
     foreach ($ps as $p) :
     ?>
   <h1>Modifier Portfolio</h1>
-<form action="?update=<?=$p['id_portfolio']?>" method="post" id="portfolioForm" class="custom-form contact-form" role="form" enctype="multipart/form-data">
+<form action="?update=<?=$p['id_volontaire']?>" method="post" id="portfolioForm" class="custom-form contact-form" role="form" enctype="multipart/form-data">
 
     <!-- Nom -->
     <div class="input-group input-group-static mb-4">
@@ -111,7 +111,7 @@ $p = new Portfolio(
 
     <!-- Submit Button -->
     <button type="submit" class="btn btn-success">Modifier</button>
-    <a href="?delete=<?=$p['id_portfolio']?>" class="btn btn-danger">Supprimer</a>
+    <a href="?delete=<?=$p['id_volontaire']?>" class="btn btn-danger">Supprimer</a>
     <a href="tables.php?>" class="btn btn-primary">Annuler</a>
 </form>
 <?php

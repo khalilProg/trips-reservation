@@ -14,7 +14,7 @@ Load the included schema and fictional records into the running local MySQL cont
 docker compose exec -T database mysql -uroot emprunt < docker/demo.sql
 ```
 
-Open http://localhost:8081/View/FrontOffice/login.php. Use `voyageur@example.test` for the booking form or `admin@example.test` for the reservation dashboard. Both local demo accounts use `TripsDemo2026!`. The dump covers the reservation module and its entry pages. The rest of the original platform still needs its original database.
+Open http://localhost:8081/View/FrontOffice/login.php. Use `voyageur@example.test` for the booking form or `admin@example.test` for the reservation dashboard. Both local demo accounts use `TripsDemo2026!`. The dump covers the reservation module and its entry pages. Load the optional module schema below to browse the additional sections.
 
 Bookings can be saved locally without email. To send booking confirmations through a local SMTP server, set `RESERVATION_SMTP_HOST`, `RESERVATION_SMTP_PORT` (defaults to 1025), and `RESERVATION_SMTP_FROM` in the app container.
 

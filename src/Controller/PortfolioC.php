@@ -43,33 +43,21 @@ class PortfolioC
     // Read all Portfolio records
     public function findone($id)
     {
-        $sql = "SELECT * FROM portfolio WHERE id_portfolio = ". $id;
-        $db = config::getConnexion();
-        try {
-            $list = $db->query($sql);
-            return $list; // Return all portfolio entries
-        } catch (Exception $e) {
-            die('Erreur: ' . $e->getMessage());
-        }
+        return $this->findone2($id);
     }
 
-    // Read all Portfolio records
     public function findone2($id)
     {
-        $sql = "SELECT * FROM portfolio WHERE id_volontaire = ". $id;
-        $db = config::getConnexion();
-        try {
-            $list = $db->query($sql);
-            return $list; // Return all portfolio entries
-        } catch (Exception $e) {
-            die('Erreur: ' . $e->getMessage());
-        }
+        $query = Config::getConnexion()->prepare('SELECT * FROM portfolio WHERE id_volontaire = :id');
+        $query->execute(['id' => $id]);
+
+        return $query->fetchAll();
     }
 
     // Delete a Portfolio record by ID
     public function delete($id_portfolio)
     {
-        $sql = "DELETE FROM `portfolio` WHERE `id_portfolio` = :id_portfolio";
+        $sql = "DELETE FROM `portfolio` WHERE `id_volontaire` = :id_portfolio";
         $db = config::getConnexion();
         try {
             $query = $db->prepare($sql);
@@ -85,7 +73,7 @@ class PortfolioC
     // Create a new Portfolio record
     public function update($portfolio)
     {
-        $sql = "UPDATE `portfolio` SET `nom`=:nom,`prenom`=:prenom,`photo`=:photo,`langue`=:langue,`specialite`=:specialite,`biographie`=:biographie WHERE `id_portfolio` = :id ";
+        $sql = "UPDATE `portfolio` SET `nom`=:nom,`prenom`=:prenom,`photo`=:photo,`langue`=:langue,`specialite`=:specialite,`biographie`=:biographie WHERE `id_volontaire` = :id ";
         $db = config::getConnexion();
         try {
             $query = $db->prepare($sql);

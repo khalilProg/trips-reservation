@@ -60,3 +60,15 @@ FROM theme
 WHERE titre = 'Patrimoine tunisien'
   AND NOT EXISTS (SELECT 1 FROM articles WHERE Titre_article = 'Carthage et le golfe de Tunis')
 LIMIT 1;
+
+INSERT INTO volontaire (nom, prenom, numero, exp, email, etat)
+SELECT 'Démo', 'Leïla', '00000000', 'Visites culturelles du nord de la Tunisie.', 'guide-leila@example.test', '1'
+WHERE NOT EXISTS (SELECT 1 FROM volontaire WHERE email = 'guide-leila@example.test');
+
+INSERT INTO portfolio (id_volontaire, nom, prenom, photo, langue, specialite, biographie)
+SELECT id, nom, prenom, 'leila1.jpg', 'Français, arabe', 'Patrimoine du Nord',
+       'Leïla accompagne les voyageurs de la médina de Tunis aux vestiges de Carthage.'
+FROM volontaire v
+WHERE v.email = 'guide-leila@example.test'
+  AND NOT EXISTS (SELECT 1 FROM portfolio p WHERE p.id_volontaire = v.id)
+LIMIT 1;
