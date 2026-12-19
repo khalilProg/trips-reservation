@@ -305,8 +305,10 @@ $conn->close();
             margin-top: 5px;
         }
     </style>
+<?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
-<body>
+<body class="basma basma-public-legacy">
+<?php basmaNav(); ?>
 <div class="container">
     <?php if (count($products) > 0) : ?>
         <h2>Cart Items</h2>

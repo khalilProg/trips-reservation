@@ -162,12 +162,13 @@ if (isset($_GET['success']) && $_GET['success'] == 1) {
             border: 1px solid #c3e6cb;
         }
     </style>
-    <?php require_once __DIR__ . '/../../../src/View/Layout.php'; ?>
-    <link rel="stylesheet" href="../../FrontOffice/css/basma.css">
+
+<?php require_once __DIR__ . '/../../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
 <body class="basma basma-admin-legacy">
+<?php basmaNav(); ?>
     <!-- Sidebar -->
-    <?php basmaAdminNav('bus_tables.php'); ?>
+
 
     <!-- Main Content -->
     <main id="main" class="shell inner-page">

@@ -24,11 +24,13 @@ $guides = $PortfolioC->findone($_GET['id']);
         <link href="css/tooplate-barista.css" rel="stylesheet">
         <link href="css/portfolio.css" rel="stylesheet">
         
-    </head>
+    <?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
+</head>
     
-    <body>
+    <body class="basma basma-public-legacy">
+<?php basmaNav(); ?>
         
-        <main>
+        <main id="main">
             <div class="container">
                 <?php foreach ($guides as $g): ?>
                     <div class="portfolio-card">

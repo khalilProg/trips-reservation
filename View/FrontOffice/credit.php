@@ -241,10 +241,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
   </style>
+<?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
-<body class="donation-page">
-<main>
-<?php require __DIR__ . '/navbar.php'; ?>
+<body class="basma basma-public-legacy">
+<?php basmaNav(); ?>
+<main id="main">
+
 
     <section>
       <div class="form-container-wrapper">

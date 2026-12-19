@@ -173,8 +173,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </style>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script src="controle_motdepasse_oublie.js"></script>
+<?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
-<body>
+<body class="basma basma-public-legacy">
+<?php basmaNav(); ?>
     <div class="container">
         <?php if ($message): ?>
             <div class="message <?php echo $message_type; ?>">

@@ -105,10 +105,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             document.getElementById('customDonationAmount').value = amount; // Affiche dans le champ visible
         }
     </script>
+<?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
-<body class="donation-page">
-<main>
-<?php require __DIR__ . '/navbar.php'; ?>
+<body class="basma basma-public-legacy">
+<?php basmaNav(); ?>
+<main id="main">
+
 
 
     <section >

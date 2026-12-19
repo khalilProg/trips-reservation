@@ -39,12 +39,14 @@ Bootstrap 5 HTML CSS Template
 
 -->
 
-    </head>
+    <?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
+</head>
     
-    <body>
+    <body class="basma basma-public-legacy">
+<?php basmaNav(); ?>
+
+            <main id="main">
                 
-            <main>
-                <?php require __DIR__ . '/navbar.php'; ?>
 
                 <section class="hero-section d-flex justify-content-center align-items-center">
 

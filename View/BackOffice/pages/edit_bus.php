@@ -83,12 +83,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update-bus'])) {
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
   <!-- CSS Files -->
   <link id="pagestyle" href="../assets/css/material-dashboard.css?v=3.2.0" rel="stylesheet" />
-    <?php require_once __DIR__ . '/../../../src/View/Layout.php'; ?>
-    <link rel="stylesheet" href="../../FrontOffice/css/basma.css">
+
+<?php require_once __DIR__ . '/../../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
 
 <body class="basma basma-admin-legacy">
-<?php basmaAdminNav('bus_tables.php'); ?>
+<?php basmaNav(); ?>
+
 
     <main id="main" class="shell inner-page">
         <div class="container-fluid py-2">

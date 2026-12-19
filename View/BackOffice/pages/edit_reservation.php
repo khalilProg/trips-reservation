@@ -173,11 +173,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update-reservation']))
         }
     </style>
     <script src="../assets/js/ModifcationFormControl.js" defer></script>
-    <?php require_once __DIR__ . '/../../../src/View/Layout.php'; ?>
-    <link rel="stylesheet" href="../../FrontOffice/css/basma.css">
+
+<?php require_once __DIR__ . '/../../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
 <body class="basma basma-admin-legacy">
-<?php basmaAdminNav('reservation_tables.php'); ?>
+<?php basmaNav(); ?>
+
     <main id="main" class="shell inner-page">
         <div class="container-fluid py-2">
             <div class="row">

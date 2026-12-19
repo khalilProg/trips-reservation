@@ -40,12 +40,14 @@ if (!isset($_SESSION['id'])) {
         <link href="css/tooplate-barista.css" rel="stylesheet">
 
         <link rel="icon" href="logo.png">
-    </head>
+    <?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
+</head>
 
-    <body>
+    <body class="basma basma-public-legacy">
+<?php basmaNav(); ?>
 
-            <main>
-                <?php require __DIR__ . '/navbar.php'; ?>
+            <main id="main">
+
 
 
                 <section class="hero-section d-flex justify-content-center align-items-center">

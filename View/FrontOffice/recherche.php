@@ -141,9 +141,11 @@ if (!empty($searchTerm)) {
             font-size: var(--h3-font-size);
         }
     </style>
+<?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
-<body>
-    <main>
+<body class="basma basma-public-legacy">
+<?php basmaNav(); ?>
+    <main id="main">
         <div class="container mt-4">
             <h2 class="mb-4">Résultats de recherche pour "<?php echo htmlspecialchars($searchTerm); ?>"</h2>
             

@@ -20,7 +20,7 @@ $maxBookings = max([1, ...array_column($counts, 'bookings')]);
 <html lang="fr">
 <head><?php basmaHead('Tableau des excursions', '../../FrontOffice/'); ?></head>
 <body class="basma">
-<?php basmaAdminNav('ReservationDashboard.php'); ?>
+<?php basmaNav('ReservationDashboard.php'); ?>
 <main id="main" class="shell inner-page">
     <header class="section-heading">
         <div>

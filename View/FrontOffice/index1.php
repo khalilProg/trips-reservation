@@ -225,11 +225,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             background-color: #f1f1f1;
         }
     </style>
+<?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
 
-<body>
-<main>
-<?php require __DIR__ . '/navbar.php'; ?>
+<body class="basma basma-public-legacy">
+<?php basmaNav(); ?>
+<main id="main">
+
 
                 <section class="hero-section d-flex justify-content-center align-items-center" id="section_1">
 

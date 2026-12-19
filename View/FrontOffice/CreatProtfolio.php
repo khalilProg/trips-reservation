@@ -55,11 +55,13 @@ if(isset($_GET['addPortfolio']))
 
         <link href="css/tooplate-barista.css" rel="stylesheet">
    
-    </head>
+    <?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
+</head>
     
-    <body>
+    <body class="basma basma-public-legacy">
+<?php basmaNav(); ?>
                 
-            <main>
+            <main id="main">
           
 
                 <section class="contact-section section-padding" id="section_5">

@@ -128,3 +128,21 @@ html { scroll-padding-top: 1.5rem; }
 .basma-admin-legacy .table { --bs-table-color: var(--basma-ink); }
 .basma-admin-legacy .table thead th { color: var(--basma-deep); background: var(--basma-sky); }
 .basma-admin-legacy .btn-primary { background: var(--basma-blue); border-color: var(--basma-blue); color: white; }
+
+/* The original transparent fingerprint is tinted without redrawing the mark. */
+.basma-header { position: relative; z-index: 20; }
+.basma .wordmark .fingerprint-mark { width: 2.5rem; height: 2.5rem; object-fit: contain; filter: brightness(0) saturate(100%) invert(22%) sepia(58%) saturate(2384%) hue-rotate(208deg) brightness(96%) contrast(101%); }
+.basma .wordmark .wordmark-text { display: flex; align-items: baseline; gap: .45rem; padding: 0; height: auto; background: none; color: var(--basma-ink); font-size: 1.18rem; }
+.basma .wordmark .wordmark-text [lang="ar"] { display: inline; background: none; color: var(--basma-blue); min-width: 0; height: auto; padding: 0; font-size: .95rem; }
+.topnav { white-space: nowrap; }
+.nav-menu { position: relative; font-size: .9rem; }
+.nav-menu summary { cursor: pointer; color: var(--basma-blue); }
+.nav-menu-links { position: absolute; top: calc(100% + .7rem); right: 0; min-width: 12rem; max-height: 70vh; overflow: auto; display: grid; gap: .15rem; padding: .4rem; border: 1px solid var(--basma-line); border-radius: .65rem; background: white; box-shadow: 0 8px 28px #17294326; }
+.basma .nav-menu-links a { padding: .4rem .55rem; border-radius: .3rem; }
+.basma .nav-menu-links a:hover { background: var(--basma-sky); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+@media (max-width: 620px) {
+    .topnav { gap: .65rem; }
+    .nav-menu-links { right: auto; left: 0; }
+    .nav-menu:last-child .nav-menu-links { left: auto; right: 0; }
+}
