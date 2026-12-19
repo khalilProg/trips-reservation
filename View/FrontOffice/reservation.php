@@ -1,8 +1,8 @@
 <?php
 session_start();
-require_once __DIR__ . '/basma-layout.php';
-require_once __DIR__ . '/../../Controller/TripCatalog.php';
-require_once __DIR__ . '/../../Controller/GestionReservation.php';
+require_once __DIR__ . '/../../src/View/Layout.php';
+require_once __DIR__ . '/../../src/Controller/TripCatalog.php';
+require_once __DIR__ . '/../../src/Controller/GestionReservation.php';
 
 $requested = $_GET['destination'] ?? '';
 $destination = is_string($requested) ? $requested : '';

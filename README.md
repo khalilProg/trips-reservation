@@ -19,3 +19,11 @@ Open http://localhost:8081/View/FrontOffice/login.php. Use `voyageur@example.tes
 Bookings can be saved locally without email. To send booking confirmations through a local SMTP server, set `RESERVATION_SMTP_HOST`, `RESERVATION_SMTP_PORT` (defaults to 1025), and `RESERVATION_SMTP_FROM` in the app container.
 
 The public catalog shows remaining seats from MySQL. Choose a destination to prefill the booking form, then sign in to reserve. The admin dashboard shows capacity, reservations by destination, and recent bookings.
+
+## Project structure
+
+- `src/Controller` and `src/Model` contain application logic and data models.
+- `src/View` contains shared layout code.
+- `config` contains the database connection.
+- `View/FrontOffice` and `View/BackOffice` contain browser entry points and their assets. Existing front-office URLs are preserved. Apache redirects the older `Backoffice` spelling.
+- `docker` contains Apache configuration and local fixtures.

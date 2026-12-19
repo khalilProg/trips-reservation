@@ -1,7 +1,7 @@
 <?php
 session_start();
-require_once __DIR__ . '/../../Controller/userscontroller.php';
-require_once __DIR__ . '/basma-layout.php';
+require_once __DIR__ . '/../../src/Controller/userscontroller.php';
+require_once __DIR__ . '/../../src/View/Layout.php';
 
 $booking = ($_GET['booking'] ?? '') === '1';
 $requested = $_GET['destination'] ?? '';

@@ -65,7 +65,7 @@ if (!isset($_SESSION['id']) || $_SESSION['type']=='user') {
     }
     ?>
 <?php    
-require_once '../commande.php'; // Include the Commande class
+require_once __DIR__ . '/../../../src/Controller/commande.php'; // Include the Commande class
 
 // Database connection
 try {

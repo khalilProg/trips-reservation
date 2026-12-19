@@ -5,8 +5,8 @@ if (!isset($_SESSION['id']) || ($_SESSION['type'] ?? '') !== 'admin') {
     exit;
 }
 
-require_once __DIR__ . '/../../../Controller/TripCatalog.php';
-require_once __DIR__ . '/../../FrontOffice/basma-layout.php';
+require_once __DIR__ . '/../../../src/Controller/TripCatalog.php';
+require_once __DIR__ . '/../../../src/View/Layout.php';
 
 $db = Config::getConnexion();
 $availability = TripCatalog::availability();

@@ -350,16 +350,16 @@ function updateCardLogo() {
   var defaultLogo = 'other.jpeg';  
 
   if (cardNumber === '') {
-    cardLogo.src = '/view/FrontOffice/images/' + defaultLogo;
+    cardLogo.src = '/View/FrontOffice/images/' + defaultLogo;
     return;  
   }
 
   var logo = getCardLogo(cardNumber);
 
   if (logo) {
-    cardLogo.src = '/view/FrontOffice/images/' + logo;
+    cardLogo.src = '/View/FrontOffice/images/' + logo;
   } else {
-    cardLogo.src = '/view/FrontOffice/images/' + defaultLogo;
+    cardLogo.src = '/View/FrontOffice/images/' + defaultLogo;
   }
 }
 

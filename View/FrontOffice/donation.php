@@ -16,7 +16,7 @@ $host = "127.0.0.1";
 $dbname = "emprunt";
 $username = "root";
 $password = "";
-//require '../config.php';
+//require __DIR__ . '/../../config/database.php';
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);

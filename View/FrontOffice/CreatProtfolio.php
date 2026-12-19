@@ -1,5 +1,5 @@
 <?php
-include 'C:/xampp/htdocs/web/controller/PortfolioC.php';
+include __DIR__ . '/../../src/Controller/PortfolioC.php';
 session_start();
 require_once('session_check.php');
 verifierSession();

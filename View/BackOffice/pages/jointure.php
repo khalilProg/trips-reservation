@@ -13,9 +13,9 @@ if (!isset($_SESSION['id']) || $_SESSION['type']=='user') {
     exit();
 }
 // Include required files
-include('C:/xampp/htdocs/reservation/Controller/donation_management.php');
-include('C:/xampp/htdocs/reservation/Controller/donation_controller.php');
-include('C:/xampp/htdocs/reservation/vendor/autoload.php') ;
+include(__DIR__ . '/../../../src/Controller/donation_management.php');
+include(__DIR__ . '/../../../src/Controller/donation_controller.php');
+include(__DIR__ . '/../../../vendor/autoload.php') ;
 // Database connection
 try {
     $pdo = new PDO('mysql:host=127.0.0.1;dbname=emprunt', 'root', '');

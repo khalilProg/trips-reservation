@@ -1,7 +1,7 @@
 <?php
 
 
-require_once('../../Controller/userscontroller.php');
+require_once(__DIR__ . '/../../src/Controller/userscontroller.php');
 require_once ('vendor/phpmailer/src/PHPMailer.php');
 require_once ('vendor/phpmailer/src/SMTP.php');
 require_once ('vendor/phpmailer/src/Exception.php');

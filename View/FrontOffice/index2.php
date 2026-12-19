@@ -12,7 +12,7 @@ if (!isset($_SESSION['id'])) {
     header("Location: ../FrontOffice/login.php");
     exit();
 }
-include __DIR__ . '/../../Controller/volntaireC.php';
+include __DIR__ . '/../../src/Controller/volntaireC.php';
 
 $volntaireC = new VolontaireC();
 $PortfolioC = new PortfolioC();

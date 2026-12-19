@@ -1,5 +1,5 @@
 <?php
-include 'C:/xampp/htdocs/reservation/Controller/PortfolioC.php';
+include __DIR__ . '/../../src/Controller/PortfolioC.php';
 
 $PortfolioC = new PortfolioC();
 $guides = $PortfolioC->findone($_GET['id']);

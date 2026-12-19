@@ -12,7 +12,7 @@ if (!isset($_SESSION['id']) || $_SESSION['type']=='user') {
     header("Location: ../../FrontOffice/logout.php");
     exit();
 }
-require_once __DIR__ . '/../../../Controller/GestionBus.php';
+require_once __DIR__ . '/../../../src/Controller/GestionBus.php';
 
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
@@ -63,7 +63,7 @@ try {
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
   <!-- CSS Files -->
   <link id="pagestyle" href="../assets/css/material-dashboard.css?v=3.2.0" rel="stylesheet" />
-    <?php require_once __DIR__ . '/../../FrontOffice/basma-layout.php'; ?>
+    <?php require_once __DIR__ . '/../../../src/View/Layout.php'; ?>
     <link rel="stylesheet" href="../../FrontOffice/css/basma.css">
 </head>
 

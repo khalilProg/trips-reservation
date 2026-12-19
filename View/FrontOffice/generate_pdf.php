@@ -1,6 +1,6 @@
 <?php
 require_once('tcpdf/tcpdf.php');
-require_once(__DIR__ . '../../../controller/Articlee.php');
+require_once(__DIR__ . '/../../src/Controller/Articlee.php');
 
 // Récupérer l'ID de l'article
 $Id_article = isset($_GET['Id_article']) ? $_GET['Id_article'] : null;

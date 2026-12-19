@@ -12,7 +12,7 @@ if (!isset($_SESSION['id']) || $_SESSION['type']=='user') {
     header("Location: ../../FrontOffice/logout.php");
     exit();
 }
-require_once __DIR__ . '/../../../Controller/GestionBus.php';
+require_once __DIR__ . '/../../../src/Controller/GestionBus.php';
 
 $gestionBus = new GestionBus();
 $error = $success = "";
@@ -162,7 +162,7 @@ if (isset($_GET['success']) && $_GET['success'] == 1) {
             border: 1px solid #c3e6cb;
         }
     </style>
-    <?php require_once __DIR__ . '/../../FrontOffice/basma-layout.php'; ?>
+    <?php require_once __DIR__ . '/../../../src/View/Layout.php'; ?>
     <link rel="stylesheet" href="../../FrontOffice/css/basma.css">
 </head>
 <body class="basma basma-admin-legacy">

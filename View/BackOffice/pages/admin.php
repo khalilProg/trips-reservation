@@ -12,7 +12,7 @@ if (!isset($_SESSION['id']) || $_SESSION['type']=='user') {
     header("Location: ../../FrontOffice/logout.php");
     exit();
 }
-include('C:/xampp/htdocs/reservation/Controller/donation_management.php');
+include(__DIR__ . '/../../../src/Controller/donation_management.php');
 
 $donationManagementController = new DonationManagementController();
 $success = $error = "";

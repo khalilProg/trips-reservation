@@ -30,7 +30,7 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 // Include the Commande class
-require_once '../commande.php'; 
+require_once __DIR__ . '/../../../src/Controller/commande.php';
 
 // Database connection settings
 $host = "127.0.0.1";

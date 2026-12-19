@@ -13,8 +13,8 @@ if (!isset($_SESSION['id'])) {
     exit();
 }
 // Inclure les fichiers nécessaires
-include_once(__DIR__ . '../../../Controller/Articlee.php');
-include_once(__DIR__ . '../../../Controller/theme.php');
+include_once(__DIR__ . '/../../src/Controller/Articlee.php');
+include_once(__DIR__ . '/../../src/Controller/theme.php');
 
 // Instancier les contrôleurs
 $articlesController = new ArticlesController();

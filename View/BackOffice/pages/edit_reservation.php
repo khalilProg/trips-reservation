@@ -12,7 +12,7 @@ if (!isset($_SESSION['id']) || $_SESSION['type']=='user') {
     header("Location: ../../FrontOffice/logout.php");
     exit();
 }
-require_once __DIR__ . '/../../../Controller/GestionReservation.php';
+require_once __DIR__ . '/../../../src/Controller/GestionReservation.php';
 
 $gestionReservation = new GestionReservation();
 $error = $success = "";
@@ -173,7 +173,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update-reservation']))
         }
     </style>
     <script src="../assets/js/ModifcationFormControl.js" defer></script>
-    <?php require_once __DIR__ . '/../../FrontOffice/basma-layout.php'; ?>
+    <?php require_once __DIR__ . '/../../../src/View/Layout.php'; ?>
     <link rel="stylesheet" href="../../FrontOffice/css/basma.css">
 </head>
 <body class="basma basma-admin-legacy">
