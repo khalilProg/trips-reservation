@@ -12,7 +12,7 @@ if (!isset($_SESSION['id'])) {
     header("Location: ../FrontOffice/login.php");
     exit();
 }
-include 'C:/xampp/htdocs/reservation/Controller/volntaireC.php';
+include __DIR__ . '/../../Controller/volntaireC.php';
 
 $volntaireC = new VolontaireC();
 $PortfolioC = new PortfolioC();
@@ -57,42 +57,7 @@ $guides=$PortfolioC->read();
     <body>
                 
             <main>
-                <nav class="navbar navbar-expand-lg">                
-                    <div class="container">
-                    <a class="navbar-brand d-flex align-items-center" href="index1.php">
-                            <img src="images/logo.png" class="navbar-brand-image img-fluid" alt="Barista Cafe Template">
-                            بصمة
-                        </a>
-        
-                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                            <span class="navbar-toggler-icon"></span>
-                        </button>
-        
-                        <div class="collapse navbar-collapse" id="navbarNav">
-                            <ul class="navbar-nav ms-lg-auto">
-                                <li class="nav-item">
-                                    <a class="nav-link" href="index1.php">Home</a>
-                                </li>
-        
-                                <li class="nav-item">
-                                    <a class="nav-link click-scroll" href="#section_2">guides</a>
-                                </li>
-
-                                <li class="nav-item">
-                                    <a class="nav-link click-scroll" href="#section_3">Our Menu</a>
-                                </li>
-
-                                <li class="nav-item">
-                                    <a class="nav-link click-scroll" href="#section_4">Volontariat</a>
-                                </li>
-
-                                <li class="nav-item">
-                                    <a class="nav-link click-scroll" href="#section_5">form</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </nav>
+                <?php require __DIR__ . '/navbar.php'; ?>
 
 
                 <section class="hero-section d-flex justify-content-center align-items-center" id="section_1">
@@ -403,7 +368,7 @@ $guides=$PortfolioC->read();
 
         <!-- JAVASCRIPT FILES -->
         <script src="js/jquery.min.js"></script>
-        <script src="js/bootstrap.min.js"></script>
+        <script src="../BackOffice/assets/js/core/bootstrap.bundle.min.js"></script>
         <script src="js/jquery.sticky.js"></script>
         <script src="js/click-scroll.js"></script>
         <script src="js/vegas.min.js"></script>

@@ -14,16 +14,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     if ($user) {
         // Stocker les informations de l'utilisateur
+        session_regenerate_id(true);
+        $_SESSION['id'] = $user['id'];
+        $_SESSION['classe'] = $user['classe'];
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['nom'] = $user['nom'];
         $_SESSION['prenom'] = $user['prenom'];
         $_SESSION['email'] = $user['email'];
-        $_SESSION['mdp'] = $user['mdp'];
         $_SESSION['type'] = $user['type']; // Assurez-vous que le type est récupéré
         
         // Redirection en fonction du type d'utilisateur
         if ($user['type'] === 'admin' ) {
-            header("Location: ../BackOffice/pages/dashboard.php");
+            header("Location: ../BackOffice/pages/ReservationDashboard.php");
         } else {
             header("Location: index1.php");
         }

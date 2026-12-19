@@ -1,5 +1,5 @@
 <?php
-require_once(__DIR__ . '/../Config.php');
+require_once(__DIR__ . '/../config.php');
 require_once(__DIR__ . '/../Model/users.php');
 
 class userscontroller
@@ -100,32 +100,22 @@ class userscontroller
 
     public function authentifier($email, $mdp)
     {
-        $sql = "SELECT * FROM users WHERE email = ? AND mdp = ?";
-        $db = Config::getConnexion();
-        try {
-            $query = $db->prepare($sql);
-            $query->execute([$email, $mdp]);
-            
-            $user = $query->fetch();
-            error_log("Résultat authentification : " . print_r($user, true));
-            
-            if ($user) {
-                // Assurons-nous que toutes les données sont stockées dans la session
-                $_SESSION['id'] = $user['id'];
-                $_SESSION['nom'] = $user['nom'];
-                $_SESSION['prenom'] = $user['prenom'];
-                $_SESSION['email'] = $user['email'];
-                $_SESSION['mdp'] = $user['mdp'];
-                $_SESSION['type'] = $user['type'];
-                $_SESSION['classe'] = $user['classe'];
-                
-                error_log("Session après authentification : " . print_r($_SESSION, true));
+        $query = Config::getConnexion()->prepare('SELECT * FROM users WHERE email = ?');
+        $query->execute([$email]);
+
+        // Existing accounts can still use their legacy stored passwords.
+        foreach ($query as $user) {
+            $storedPassword = $user['mdp'];
+            $valid = password_get_info($storedPassword)['algo'] !== null
+                ? password_verify($mdp, $storedPassword)
+                : hash_equals($storedPassword, $mdp);
+
+            if ($valid) {
+                return $user;
             }
-            return $user;
-        } catch (Exception $e) {
-            error_log("Erreur d'authentification : " . $e->getMessage());
-            return false;
         }
+
+        return false;
     }
 
     public function updateUserAccount($id, $nom, $prenom, $email, $mdp)

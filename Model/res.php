@@ -1,4 +1,4 @@
-    <?php
+<?php
     class reservation{
         private ?int $id;
         private ?string $nom;
@@ -8,7 +8,7 @@
         private ?string $destination;
         private ?string $commentaire;
         private ?DateTime $date;
-        private ?int $matricule;//foreign key from the table bus
+        private ?string $matricule;//foreign key from the table bus
 
         public function __construct($nom, $prenom, $mail, $tel, $destination,$commentaire,$date,$matricule){
             $this->nom = $nom;
@@ -75,7 +75,7 @@
         }
 
         public function setCommentaire($commentaire) : void{
-            $this ->departement = $commentaire;
+            $this->commentaire = $commentaire;
         }
 
         public  function getDate() : DateTime{
@@ -85,11 +85,10 @@
             $this->date = $date;
         }
     
-        public function getMatricule () : int{
+        public function getMatricule () : ?string{
             return $this->matricule;
         }
-        public function setMatricule ($matricule) : void{
+        public function setMatricule (?string $matricule) : void{
             $this->matricule = $matricule;
         }
     }
-    ?>

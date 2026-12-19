@@ -12,10 +12,9 @@ if (!isset($_SESSION['id'])) {
     header("Location: ../FrontOffice/login.php");
     exit();
 }
-require_once 'C:/xampp/htdocs/reservation/Controller/GestionReservation.php';
+require_once __DIR__ . '/../../Controller/GestionReservation.php';
 require 'vendor/autoload.php';
 use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
 
 
 // Initialize variables for messages
@@ -23,36 +22,6 @@ $success = $error = "";
 
 // Check if form was submitted and data is valid
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add-reservation']) && isset($_POST['formValid']) && $_POST['formValid'] == 'true') {
-    $mail = new PHPMailer(true);
-    $dateTime = new DateTime();
-    $date = $dateTime->format('Y-m-d');
-
-    
-
-    try {
-          
-        $mail->isSMTP();
-        $mail->Host = 'smtp.gmail.com'; 
-        $mail->SMTPAuth = true;
-        $mail->Username = 'khalilboujemaa2@gmail.com'; 
-        $mail->Password = ''; 
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-        $mail->Port = 587;
-          
-        $mail->setFrom('khalilboujemaa2@gmail.com', 'Emprunt');
-        $mail->addAddress($_POST['mail'], $_POST['first-name'] . ' ' . $_POST['last-name']);
-        $mail->isHTML(true);
-        $mail->Subject = 'Confirmation de reservation';
-        $mail->Body = "<h1>Bonjour {$_POST['first-name']} {$_POST['last-name']}</h1>
-                         <p>Votre reservation a etait bien effectuer vous devez presentez voter code QR pour acceder au bus.</p>
-                         <p>Date de soumission : {$date}</p>
-                         <p>Votre code QR :</p>
-                         <img src='https://upload.wikimedia.org/wikipedia/commons/7/78/Qrcode_wikipedia_fr_v2clean.png' style='width:150px; height:auto;'>";
-        $mail->send();
-      } catch (Exception $e) {
-        echo "Erreur : {$mail->ErrorInfo}";
-      }
-    
     try {
         // Extract form data
         $nom = $_POST['last-name'] ?? '';
@@ -69,6 +38,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add-reservation']) && 
         // Use GestionReservation to add the reservation
         $gestionReservation = new GestionReservation();
         $gestionReservation->createReservation($reservation);
+
+        // Local bookings work without SMTP. Send confirmation only when configured.
+        $smtpHost = getenv('RESERVATION_SMTP_HOST');
+        $fromAddress = getenv('RESERVATION_SMTP_FROM');
+        if ($smtpHost && $fromAddress) {
+            try {
+                $confirmation = new PHPMailer(true);
+                $confirmation->isSMTP();
+                $confirmation->Host = $smtpHost;
+                $confirmation->Port = (int) (getenv('RESERVATION_SMTP_PORT') ?: 1025);
+                $confirmation->setFrom($fromAddress, 'Emprunt');
+                $confirmation->addAddress($mail, $prenom . ' ' . $nom);
+                $confirmation->CharSet = 'UTF-8';
+                $confirmation->Subject = 'Confirmation de réservation';
+                $confirmation->Body = 'Votre réservation pour ' . $destination . ' est confirmée.';
+                $confirmation->send();
+            } catch (\PHPMailer\PHPMailer\Exception $e) {
+                error_log('Impossible d’envoyer la confirmation de réservation.');
+            }
+        }
 
         // Set success message in session
         $_SESSION['success'] = "Réservation ajoutée avec succès !";
@@ -122,29 +111,7 @@ if (isset($_SESSION['error'])) {
 <body class="reservation-page">
 <main>
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="index.php">
-                <img src="images/logo.png" class="navbar-brand-image img-fluid" alt="Logo">
-                بصمة
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-lg-auto">
-                    <li class="nav-item"><a class="nav-link" href="index1.php">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.php#section_1">About us</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.php#section_2">Excursion</a></li>
-                    <li><a href="index1.php#section_69" class="nav-link click-scroll">Shop</a></li>
-                    <li><a href="index1.php#section_3" class="nav-link click-scroll">Bibliothèque</a></li>
-                    <li class="nav-item"><a class="nav-link click-scroll" href="index2.php">Volontairiat</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.php#section_3">Reviews</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.php#section_4">Contact</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+    <?php require __DIR__ . '/navbar.php'; ?>
 
     <!-- Reservation Form -->
     <section class="booking-section section-padding">
@@ -175,19 +142,19 @@ if (isset($_SESSION['error'])) {
                                     <div class="booking-form-body">
                                         <div class="row">
                                             <div class="col-lg-6 col-12">
-                                                <input type="text" name="last-name" id="last-name" class="form-control" placeholder="Nom" readonly value = "<?php echo $_SESSION['nom'] ?>" >
+                                                <input type="text" name="last-name" id="last-name" aria-label="Nom" class="form-control" placeholder="Nom" readonly value = "<?= htmlspecialchars($_SESSION['nom'], ENT_QUOTES, "UTF-8") ?>" >
                                             </div>
                                             <div class="col-lg-6 col-12">
-                                                <input type="text" name="first-name" id="first-name" class="form-control" placeholder="Prénom" readonly value = "<?php echo $_SESSION['prenom'] ?>">
+                                                <input type="text" name="first-name" id="first-name" aria-label="Prénom" class="form-control" placeholder="Prénom" readonly value = "<?= htmlspecialchars($_SESSION['prenom'], ENT_QUOTES, "UTF-8") ?>">
                                             </div>
                                             <div class="col-lg-6 col-12">
-                                                <input type="email" name="mail" id="mail" class="form-control" placeholder="Email" readonly value = "<?php echo $_SESSION['email'] ?>">
+                                                <input type="email" name="mail" id="mail" aria-label="Email" class="form-control" placeholder="Email" readonly value = "<?= htmlspecialchars($_SESSION['email'], ENT_QUOTES, "UTF-8") ?>">
                                             </div>
                                             <div class="col-lg-6 col-12">
-                                                <input type="tel" name="tel" id="tel" class="form-control" placeholder="Téléphone">
+                                                <input type="tel" name="tel" id="tel" aria-label="Téléphone" class="form-control" placeholder="Téléphone">
                                             </div>
                                             <div class="col-lg-12 col-12">
-                                                <select name="destination" id="destination" class="form-control">
+                                                <select name="destination" id="destination" aria-label="Destination" class="form-control">
                                                     <option value="" disabled selected>Choisir une excursion</option>
                                                     <option value="Tozeur">Tozeur</option>
                                                     <option value="Djerba">Djerba</option>
@@ -199,7 +166,7 @@ if (isset($_SESSION['error'])) {
                                                     <option value="Kairouan">Kairouan</option>
                                                     <option value="Ain drahem et Tbarka">Ain drahem et Tbarka</option>
                                                 </select>
-                                                <textarea name="commentaire" rows="3" class="form-control" placeholder="Commentaire (optionnel)"></textarea>
+                                                <textarea name="commentaire" aria-label="Commentaire (optionnel)" rows="3" class="form-control" placeholder="Commentaire (optionnel)"></textarea>
                                             </div>
                                             <div class="col-lg-4 col-md-10 col-8 mx-auto mt-2">
                                                 <button type="submit" class="form-control" name="add-reservation">Réserver</button>
@@ -292,7 +259,7 @@ if (isset($_SESSION['error'])) {
 
 <!-- JavaScript -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="js/bootstrap.min.js"></script>
+<script src="../BackOffice/assets/js/core/bootstrap.bundle.min.js"></script>
 <script src="js/vegas.min.js"></script>
 <script src="js/custom.js"></script>
 <script src="js/ReservationFormControl.js"></script>

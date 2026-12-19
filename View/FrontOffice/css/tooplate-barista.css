@@ -1198,3 +1198,60 @@ strong {
   }
 }
 
+
+/* Shared front-office navigation and booking layout */
+.site-navbar .container {
+  background: #2b211b;
+}
+
+.site-navbar.navbar-expand-lg .navbar-nav .nav-link {
+  margin: 0;
+  padding: 0.55rem 0.45rem;
+}
+
+.site-navbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-inline-start: 0.75rem;
+}
+
+.site-navbar-actions .nav-link {
+  color: #fff;
+}
+
+.site-navbar a:focus-visible,
+.site-navbar button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.site-navbar .navbar-toggler {
+  width: auto;
+  padding: 0;
+}
+
+.reservation-page .booking-section {
+  background-image: none;
+  background-color: #382c24;
+}
+
+.reservation-page .booking-form {
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+
+.reservation-page .booking-form select option {
+  color: #2b211b;
+  background: #fff;
+}
+
+@media (max-width: 991.98px) {
+  .site-navbar-actions {
+    margin: 0.5rem 0 0.75rem;
+  }
+
+  .reservation-page .booking-form-image {
+    max-height: 16rem;
+  }
+}
