@@ -1,0 +1,24 @@
+services:
+  database:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: emprunt
+      MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+      MYSQL_ROOT_HOST: '%'
+    ports:
+      - '127.0.0.1:8081:80'
+    volumes:
+      - database_data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD-SHELL', 'mysqladmin ping -h 127.0.0.1 -uroot --silent']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  app:
+    build: .
+    network_mode: 'service:database'
+    depends_on:
+      database:
+        condition: service_healthy
+volumes:
+  database_data:
