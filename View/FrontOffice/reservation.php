@@ -1,267 +1,160 @@
 <?php
 session_start();
-require_once('session_check.php');
-verifierSession();
-
-// Débogage des variables de session
-error_log("Contenu de la session : " . print_r($_SESSION, true));
-
-// Vérification de l'ID
-if (!isset($_SESSION['id'])) {
-    // Si l'ID n'est pas dans la session, redirigeons vers la page de connexion
-    header("Location: ../FrontOffice/login.php");
-    exit();
-}
+require_once __DIR__ . '/basma-layout.php';
+require_once __DIR__ . '/../../Controller/TripCatalog.php';
 require_once __DIR__ . '/../../Controller/GestionReservation.php';
-require 'vendor/autoload.php';
-use PHPMailer\PHPMailer\PHPMailer;
 
+$requested = $_GET['destination'] ?? '';
+$destination = is_string($requested) ? $requested : '';
+$availability = TripCatalog::availability();
+$availableTrips = array_filter($availability, static fn (array $trip) => $trip['seats'] > 0);
+$token = $_SESSION['booking_token'] ??= bin2hex(random_bytes(32));
+$receipt = $_SESSION['booking_receipt'] ?? null;
+unset($_SESSION['booking_receipt']);
+$error = '';
+$phone = '';
+$comment = '';
 
-// Initialize variables for messages
-$success = $error = "";
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $destination = is_string($_POST['destination'] ?? null) ? $_POST['destination'] : '';
+    $phone = is_string($_POST['tel'] ?? null) ? trim($_POST['tel']) : '';
+    $comment = is_string($_POST['commentaire'] ?? null) ? trim($_POST['commentaire']) : '';
 
-// Check if form was submitted and data is valid
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add-reservation']) && isset($_POST['formValid']) && $_POST['formValid'] == 'true') {
-    try {
-        // Extract form data
-        $nom = $_POST['last-name'] ?? '';
-        $prenom = $_POST['first-name'] ?? '';
-        $mail = $_POST['mail'] ?? '';
-        $tel = $_POST['tel'] ?? '';
-        $destination = $_POST['destination'] ?? '';
-        $commentaire = $_POST['commentaire'] ?? '';
-        $date = new DateTime(); // Current date and time
+    if (!isset($_SESSION['id'])) {
+        header('Location: login.php?booking=1&destination='.rawurlencode($destination), true, 303);
+        exit;
+    }
+    if (!is_string($_POST['token'] ?? null) || !hash_equals($token, $_POST['token'])) {
+        $error = 'Le formulaire a expiré. Rechargez la page et réessayez.';
+    } elseif (!isset($availableTrips[$destination])) {
+        $error = 'Cette excursion est complète ou indisponible. Choisissez un autre départ.';
+    } elseif (!preg_match('/^[0-9]{8}$/', $phone)) {
+        $error = 'Saisissez un numéro de téléphone à 8 chiffres.';
+    } elseif (strlen($comment) > 2000) {
+        $error = 'Limitez votre commentaire à 500 caractères.';
+    } else {
+        $booking = new reservation($_SESSION['nom'], $_SESSION['prenom'], $_SESSION['email'], $phone, $destination, $comment, new DateTime(), null);
 
-        // Create a reservation object
-        $reservation = new reservation($nom, $prenom, $mail, $tel, $destination, $commentaire, $date, null);
-
-        // Use GestionReservation to add the reservation
-        $gestionReservation = new GestionReservation();
-        $gestionReservation->createReservation($reservation);
-
-        // Local bookings work without SMTP. Send confirmation only when configured.
-        $smtpHost = getenv('RESERVATION_SMTP_HOST');
-        $fromAddress = getenv('RESERVATION_SMTP_FROM');
-        if ($smtpHost && $fromAddress) {
-            try {
-                $confirmation = new PHPMailer(true);
-                $confirmation->isSMTP();
-                $confirmation->Host = $smtpHost;
-                $confirmation->Port = (int) (getenv('RESERVATION_SMTP_PORT') ?: 1025);
-                $confirmation->setFrom($fromAddress, 'Emprunt');
-                $confirmation->addAddress($mail, $prenom . ' ' . $nom);
-                $confirmation->CharSet = 'UTF-8';
-                $confirmation->Subject = 'Confirmation de réservation';
-                $confirmation->Body = 'Votre réservation pour ' . $destination . ' est confirmée.';
-                $confirmation->send();
-            } catch (\PHPMailer\PHPMailer\Exception $e) {
-                error_log('Impossible d’envoyer la confirmation de réservation.');
-            }
+        try {
+            (new GestionReservation())->createReservation($booking);
+        } catch (PDOException $exception) {
+            error_log($exception->getMessage());
+            $error = 'La réservation n’a pas pu être enregistrée. Réessayez.';
+        } catch (RuntimeException $exception) {
+            $error = $exception->getMessage();
         }
 
-        // Set success message in session
-        $_SESSION['success'] = "Réservation ajoutée avec succès !";
-
-        // Redirect to avoid resubmitting the form on refresh
-        header("Location: " . $_SERVER['PHP_SELF']);
-        exit;
-    } catch (Exception $e) {
-        // Set error message in session
-        $_SESSION['error'] = $e->getMessage();
-
-        // Redirect to avoid resubmitting the form on refresh
-        header("Location: " . $_SERVER['PHP_SELF']);
-        exit;
+        if ($error === '') {
+            $smtpHost = getenv('RESERVATION_SMTP_HOST');
+            $fromAddress = getenv('RESERVATION_SMTP_FROM');
+            if ($smtpHost && $fromAddress) {
+                require_once __DIR__ . '/vendor/autoload.php';
+                try {
+                    $confirmation = new \PHPMailer\PHPMailer\PHPMailer(true);
+                    $confirmation->isSMTP();
+                    $confirmation->Host = $smtpHost;
+                    $confirmation->Port = (int) (getenv('RESERVATION_SMTP_PORT') ?: 1025);
+                    $confirmation->setFrom($fromAddress, 'Basma');
+                    $confirmation->addAddress($_SESSION['email']);
+                    $confirmation->CharSet = 'UTF-8';
+                    $confirmation->Subject = 'Confirmation de réservation';
+                    $confirmation->Body = 'Votre réservation pour '.$destination.' est confirmée. Référence : #'.$booking->getId();
+                    $confirmation->send();
+                } catch (\PHPMailer\PHPMailer\Exception $exception) {
+                    error_log('Impossible d’envoyer la confirmation de réservation.');
+                }
+            }
+            $_SESSION['booking_receipt'] = [
+                'destination' => $destination,
+                'id' => $booking->getId(),
+                'bus' => $booking->getMatricule(),
+            ];
+            unset($_SESSION['booking_token']);
+            header('Location: reservation.php', true, 303);
+            exit;
+        }
     }
 }
 
-// Retrieve flash messages from session if they exist
-if (isset($_SESSION['success'])) {
-    $success = $_SESSION['success'];
-    unset($_SESSION['success']); // Clear success message from session
-}
-
-if (isset($_SESSION['error'])) {
-    $error = $_SESSION['error'];
-    unset($_SESSION['error']); // Clear error message from session
-}
+$selected = $availableTrips[$destination] ?? null;
 ?>
-
 <!doctype html>
-<html lang="en">
-<head>
-    
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Reservation Form for Excursions">
-    <meta name="author" content="Your Name">
-    <title>Réservation - بصمة</title>
-
-    <!-- CSS Files -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/bootstrap-icons.css" rel="stylesheet">
-    <link href="css/vegas.min.css" rel="stylesheet">
-    <link href="css/tooplate-barista.css" rel="stylesheet">
-    <link rel="icon" href="logo.png">
-</head>
-
-<body class="reservation-page">
-<main>
-    <!-- Navbar -->
-    <?php require __DIR__ . '/navbar.php'; ?>
-
-    <!-- Reservation Form -->
-    <section class="booking-section section-padding">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-10 col-12 mx-auto">
-                    <div class="booking-form-wrap">
-                        <div class="row">
-                            <div class="col-lg-7 col-12 p-0">
-                                <!-- Flash Messages -->
-                                <?php if (!empty($success)) : ?>
-                                    <div class="alert alert-success">
-                                        <?= htmlspecialchars($success); ?>
-                                    </div>
-                                <?php endif; ?>
-                                <?php if (!empty($error)) : ?>
-                                    <div class="alert alert-danger">
-                                        <?= htmlspecialchars($error); ?>
-                                    </div>
-                                <?php endif; ?>
-
-                                <form class="custom-form booking-form" action="#" method="post" role="form" onsubmit="return verifyInputs()" novalidate>
-                                    <input type="hidden" name="formValid" id="formValid" value="false">
-                                    <div class="text-center mb-4 pb-lg-2">
-                                        <em class="text-white">Remplir le formulaire de réservation</em>
-                                        <h2 class="text-white">Réserver une excursion</h2>
-                                    </div>
-                                    <div class="booking-form-body">
-                                        <div class="row">
-                                            <div class="col-lg-6 col-12">
-                                                <input type="text" name="last-name" id="last-name" aria-label="Nom" class="form-control" placeholder="Nom" readonly value = "<?= htmlspecialchars($_SESSION['nom'], ENT_QUOTES, "UTF-8") ?>" >
-                                            </div>
-                                            <div class="col-lg-6 col-12">
-                                                <input type="text" name="first-name" id="first-name" aria-label="Prénom" class="form-control" placeholder="Prénom" readonly value = "<?= htmlspecialchars($_SESSION['prenom'], ENT_QUOTES, "UTF-8") ?>">
-                                            </div>
-                                            <div class="col-lg-6 col-12">
-                                                <input type="email" name="mail" id="mail" aria-label="Email" class="form-control" placeholder="Email" readonly value = "<?= htmlspecialchars($_SESSION['email'], ENT_QUOTES, "UTF-8") ?>">
-                                            </div>
-                                            <div class="col-lg-6 col-12">
-                                                <input type="tel" name="tel" id="tel" aria-label="Téléphone" class="form-control" placeholder="Téléphone">
-                                            </div>
-                                            <div class="col-lg-12 col-12">
-                                                <select name="destination" id="destination" aria-label="Destination" class="form-control">
-                                                    <option value="" disabled selected>Choisir une excursion</option>
-                                                    <option value="Tozeur">Tozeur</option>
-                                                    <option value="Djerba">Djerba</option>
-                                                    <option value="El Jem">El Jem</option>
-                                                    <option value="Sidi Bou Said">Sidi Bou Said</option>
-                                                    <option value="Carthage">Carthage</option>
-                                                    <option value="Tunis">Tunis</option>
-                                                    <option value="Dougga">Dougga</option>
-                                                    <option value="Kairouan">Kairouan</option>
-                                                    <option value="Ain drahem et Tbarka">Ain drahem et Tbarka</option>
-                                                </select>
-                                                <textarea name="commentaire" aria-label="Commentaire (optionnel)" rows="3" class="form-control" placeholder="Commentaire (optionnel)"></textarea>
-                                            </div>
-                                            <div class="col-lg-4 col-md-10 col-8 mx-auto mt-2">
-                                                <button type="submit" class="form-control" name="add-reservation">Réserver</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-                            <div class="col-lg-5 col-12 p-0">
-                                <img src="images/BusTrip.jpeg" class="booking-form-image img-fluid" alt="Bus Trip">
-                            </div>
-                        </div>
+<html lang="fr">
+<head><?php basmaHead('Réserver une excursion'); ?></head>
+<body class="basma">
+<?php basmaNav('booking'); ?>
+<main id="main" class="shell inner-page">
+    <a class="back-link" href="index.php#destinations">← Toutes les excursions</a>
+    <?php if ($receipt): ?>
+        <section class="receipt panel">
+            <p class="status status-open" role="status">Réservation confirmée</p>
+            <h1><?= e($receipt['destination']) ?></h1>
+            <p>Gardez votre numéro de réservation pour retrouver votre dossier.</p>
+            <dl class="summary-list">
+                <div><dt>Référence</dt><dd>#<?= e($receipt['id']) ?></dd></div>
+                <div><dt>Autocar</dt><dd><?= e($receipt['bus']) ?></dd></div>
+            </dl>
+            <a class="button" href="index.php#destinations">Explorer les excursions</a>
+        </section>
+    <?php else: ?>
+        <h1>Réserver une excursion</h1>
+        <div class="booking-grid">
+            <section class="panel">
+                <?php if ($error): ?><p class="notice error" role="alert"><?= e($error) ?></p><?php endif; ?>
+                <?php if (!$availableTrips): ?>
+                    <h2>Aucun départ disponible</h2>
+                    <p>Consultez les destinations pour voir les prochains départs.</p>
+                    <a class="button" href="index.php#destinations">Voir les excursions</a>
+                <?php elseif (!isset($_SESSION['id'])): ?>
+                    <h2>Connectez-vous pour réserver</h2>
+                    <p>Votre destination sera conservée après la connexion.</p>
+                    <a class="button" href="login.php?booking=1&amp;destination=<?= rawurlencode($destination) ?>">Se connecter</a>
+                <?php else: ?>
+                    <h2>Coordonnées du voyageur</h2>
+                    <p class="traveller"><?= e($_SESSION['prenom']) ?> <?= e($_SESSION['nom']) ?> <span><?= e($_SESSION['email']) ?></span></p>
+                    <form method="post" class="field-stack">
+                        <input type="hidden" name="token" value="<?= e($token) ?>">
+                        <?php if ($selected): ?>
+                            <input type="hidden" name="destination" value="<?= e($destination) ?>">
+                        <?php else: ?>
+                        <label>Destination
+                            <select name="destination" required>
+                                <option value="">Choisir une excursion</option>
+                                <?php foreach ($availableTrips as $name => $trip): ?>
+                                    <option value="<?= e($name) ?>" <?= $name === $destination ? 'selected' : '' ?>><?= e($name) ?> · <?= e($trip['seats']) ?> place(s)</option>
+                                <?php endforeach; ?>
+                            </select>
+                        </label>
+                        <?php endif; ?>
+                        <label>Téléphone
+                            <input type="tel" name="tel" value="<?= e($phone) ?>" inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{8}" maxlength="8" required>
+                            <small>8 chiffres</small>
+                        </label>
+                        <label>Commentaire <span class="optional">(facultatif)</span>
+                            <textarea name="commentaire" rows="3" maxlength="500"><?= e($comment) ?></textarea>
+                        </label>
+                        <button class="button" type="submit">Confirmer la réservation</button>
+                    </form>
+                <?php endif; ?>
+            </section>
+            <?php if ($selected): ?>
+                <?php [$image, $region, $description] = TripCatalog::DESTINATIONS[$destination] ?? ['BusTrip.jpeg', 'Excursion', 'Voyage en autocar.']; ?>
+                <aside class="trip-card booking-summary">
+                    <div class="trip-photo"><img src="images/<?= e($image) ?>" alt=""></div>
+                    <div class="trip-body">
+                        <p class="trip-region"><?= e($region) ?></p>
+                        <h2><?= e($destination) ?></h2>
+                        <p><?= e($description) ?></p>
+                        <dl class="summary-list">
+                            <div><dt>Places libres</dt><dd><?= e($selected['seats']) ?></dd></div>
+                            <?php if ($selected['departures']): ?><div><dt>Départs</dt><dd><?= e(implode(', ', $selected['departures'])) ?></dd></div><?php endif; ?>
+                        </dl>
                     </div>
-                </div>
-            </div>
+                </aside>
+            <?php endif; ?>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 col-12 me-auto">
-                    <em class="text-white d-block mb-4">Où nous trouver ?</em>
-
-                    <strong class="text-white">
-                        <i class="bi-geo-alt me-2"></i>
-                             Av. Hedi Nouira Ariana, 2001
-                    </strong>
-
-                    <ul class="social-icon mt-4">
-                        <li class="social-icon-item">
-                            <a href="#" class="social-icon-link bi-facebook"></a>
-                        </li>
-                        <li class="social-icon-item">
-                            <a href="https://x.com/minthu" target="_new" class="social-icon-link bi-twitter"></a>
-                        </li>
-                        <li class="social-icon-item">
-                            <a href="#" class="social-icon-link bi-whatsapp"></a>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="col-lg-3 col-12 mt-4 mb-3 mt-lg-0 mb-lg-0">
-                    <em class="text-white d-block mb-4">Contact</em>
-                        <p class="d-flex mb-1">
-                            <strong class="me-2">Tel:</strong>
-                            <a href="tel: 305-240-9671" class="site-footer-link">
-                                (216) 
-                                95 020 030
-                            </a>
-                        </p>
-                        <p class="d-flex">
-                            <strong class="me-2">Email:</strong>
-                            <a href="mailto:info@yourgmail.com" class="site-footer-link">
-                                Basma.Travel@gmail.com
-                            </a>
-                        </p>
-                </div>
-
-
-                <div class="col-lg-5 col-12">
-                    <em class="text-white d-block mb-4">Horaire de travail.</em>
-                    <ul class="opening-hours-list">
-                        <li class="d-flex">
-                            Lundi - Vendredi
-                            <span class="underline"></span>
-                            <strong>9:00 - 18:00</strong>
-                        </li>
-                        <li class="d-flex">
-                            Samedi
-                            <span class="underline"></span>
-                            <strong>9:00 - 13:00</strong>
-                         </li>
-                        <li class="d-flex">
-                            Dimanche
-                            <span class="underline"></span>
-                            <strong>Ferme</strong>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="col-lg-8 col-12 mt-4">
-                    <p class="copyright-text mb-0">Copyright © بصمة </p>
-                </div>
-            </div>
-        </div>
-    </footer>
+    <?php endif; ?>
 </main>
-
-<!-- JavaScript -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="../BackOffice/assets/js/core/bootstrap.bundle.min.js"></script>
-<script src="js/vegas.min.js"></script>
-<script src="js/custom.js"></script>
-<script src="js/ReservationFormControl.js"></script>
+<?php basmaFooter(); ?>
 </body>
 </html>

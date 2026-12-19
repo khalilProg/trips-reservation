@@ -162,13 +162,15 @@ if (isset($_GET['success']) && $_GET['success'] == 1) {
             border: 1px solid #c3e6cb;
         }
     </style>
+    <?php require_once __DIR__ . '/../../FrontOffice/basma-layout.php'; ?>
+    <link rel="stylesheet" href="../../FrontOffice/css/basma.css">
 </head>
-<body class="g-sidenav-show bg-gray-100">
+<body class="basma basma-admin-legacy">
     <!-- Sidebar -->
-    <?php require __DIR__ . '/reservation_sidebar.php'; ?>
+    <?php basmaAdminNav('bus_tables.php'); ?>
 
     <!-- Main Content -->
-    <main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg">
+    <main id="main" class="shell inner-page">
         <div class="container-fluid py-4">
             <div class="row">
                 <div class="col-12">

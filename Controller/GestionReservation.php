@@ -22,71 +22,51 @@ class GestionReservation
         }
     }
 
-    public function createReservation(reservation $reservation)
+    public function createReservation(reservation $reservation): bool
     {
+        $this->pdo->beginTransaction();
+
         try {
-            // Step 1: Check if there are any buses available for the given destination
-            $sql = "SELECT matricule, nbr_place FROM bus WHERE destination = :destination";
-            $stmt = $this->pdo->prepare($sql);
-            $stmt->execute([':destination' => $reservation->getDestination()]);
-            $buses = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            $buses = $this->pdo->prepare(
+                'SELECT matricule, nbr_place FROM bus WHERE destination = :destination ORDER BY matricule FOR UPDATE'
+            );
+            $buses->execute(['destination' => $reservation->getDestination()]);
+            $candidates = $buses->fetchAll();
+            $count = $this->pdo->prepare('SELECT COUNT(*) FROM reservation WHERE matricule = :matricule');
 
-            // Step 2: If no bus is available, throw an error
-            if (!$buses) {
-                throw new Exception("Excursion pas disponible.");
-            }
-
-            // Step 3: Try to find a bus with available seats
-            $availableBus = null;
-            foreach ($buses as $bus) {
-                // Count how many reservations are already made for this bus
-                $sql = "SELECT COUNT(r.id_reservation) AS reservations_count 
-                        FROM reservation r
-                        WHERE r.matricule = :matricule";
-                $stmt = $this->pdo->prepare($sql);
-                $stmt->execute([':matricule' => $bus['matricule']]);
-                $reservationCount = $stmt->fetch(PDO::FETCH_ASSOC)['reservations_count'];
-
-                // Check if there are available seats on this bus
-                if ($bus['nbr_place'] > $reservationCount) {
-                    $availableBus = $bus; // Bus found with available seats
-                    break;
+            foreach ($candidates as $bus) {
+                $count->execute(['matricule' => $bus['matricule']]);
+                if ($bus['nbr_place'] <= (int) $count->fetchColumn()) {
+                    continue;
                 }
+
+                $insert = $this->pdo->prepare(
+                    'INSERT INTO reservation (nom, prenom, mail, tel, destination, commentaire, date, matricule)
+                     VALUES (:nom, :prenom, :mail, :tel, :destination, :commentaire, :date, :matricule)'
+                );
+                $insert->execute([
+                    'nom' => $reservation->getNom(),
+                    'prenom' => $reservation->getPrenom(),
+                    'mail' => $reservation->getMail(),
+                    'tel' => $reservation->getTel(),
+                    'destination' => $reservation->getDestination(),
+                    'commentaire' => $reservation->getCommentaire(),
+                    'date' => $reservation->getDate()->format('Y-m-d H:i:s'),
+                    'matricule' => $bus['matricule'],
+                ]);
+                $reservation->setId((int) $this->pdo->lastInsertId());
+                $reservation->setMatricule($bus['matricule']);
+                $this->pdo->commit();
+
+                return true;
             }
 
-            // Step 4: If no available bus is found, throw an error
-            if (!$availableBus) {
-                throw new Exception("Pas de place disponible.");
-            }
-
-            // Step 5: Assign the bus matricule to the reservation
-            $matricule = $availableBus['matricule'];
-            $reservation->setMatricule($matricule);
-
-            // Step 6: Insert the reservation into the database
-            $sql = "INSERT INTO reservation (nom, prenom, mail, tel, destination, commentaire, date, matricule) 
-                    VALUES (:nom, :prenom, :mail, :tel, :destination, :commentaire, :date, :matricule)";
-            $stmt = $this->pdo->prepare($sql);
-            $stmt->execute([
-                ':nom' => $reservation->getNom(),
-                ':prenom' => $reservation->getPrenom(),
-                ':mail' => $reservation->getMail(),
-                ':tel' => $reservation->getTel(),
-                ':destination' => $reservation->getDestination(),
-                ':commentaire' => $reservation->getCommentaire(),
-                ':date' => $reservation->getDate()->format('Y-m-d H:i:s'),
-                ':matricule' => $matricule
-            ]);
-
-            return true; // Success
-        } catch (PDOException $e) {
-            throw new Exception("Erreur lors de l'ajout de la réservation : " . $e->getMessage());
-        } catch (Exception $e) {
-            throw $e; // Custom exception for unavailable excursion or no available seats
+            throw new RuntimeException('Il ne reste plus de place pour cette excursion.');
+        } catch (Throwable $exception) {
+            $this->pdo->rollBack();
+            throw $exception;
         }
     }
-
-
 
     public function deleteReservation(int $id_reservation)
     {

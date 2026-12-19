@@ -34,9 +34,9 @@ $links = [
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="panier.php">Panier</a></li>
                         <li><a class="dropdown-item" href="index1.php#section_5">Réclamation</a></li>
-                        <li><a class="dropdown-item" href="index.php#section_1">À propos</a></li>
-                        <li><a class="dropdown-item" href="index.php#section_3">Avis</a></li>
-                        <li><a class="dropdown-item" href="index.php#section_4">Contact</a></li>
+                        <li><a class="dropdown-item" href="excursions-guide.php#section_1">À propos</a></li>
+                        <li><a class="dropdown-item" href="excursions-guide.php#section_3">Avis</a></li>
+                        <li><a class="dropdown-item" href="excursions-guide.php#section_4">Contact</a></li>
                     </ul>
                 </li>
             </ul>
