@@ -1,4 +1,9 @@
 <?php
+if (!isset($_GET['id']) && !isset($_GET['addPortfolio'])) {
+    header('Location: index2.php');
+    exit;
+}
+
 include __DIR__ . '/../../src/Controller/PortfolioC.php';
 session_start();
 require_once('session_check.php');
@@ -58,7 +63,7 @@ if(isset($_GET['addPortfolio']))
     <?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
     
-    <body class="basma basma-public-legacy">
+    <body class="basma basma-public-legacy theme-guides">
 <?php basmaNav(); ?>
                 
             <main id="main">
@@ -204,5 +209,6 @@ if(isset($_GET['addPortfolio']))
         <script src="js/vegas.min.js"></script>
         <script src="js/custom.js"></script>
 
-    </body>
+    <?php basmaFooter(); ?>
+</body>
 </html>

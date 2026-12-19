@@ -1,4 +1,9 @@
 <?php
+if (!isset($_GET['id']) && !isset($_GET['addPortfolio'])) {
+    header('Location: index2.php');
+    exit;
+}
+
 include __DIR__ . '/../../src/Controller/PortfolioC.php';
 
 $PortfolioC = new PortfolioC();
@@ -27,7 +32,7 @@ $guides = $PortfolioC->findone($_GET['id']);
     <?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
     
-    <body class="basma basma-public-legacy">
+    <body class="basma basma-public-legacy theme-guides">
 <?php basmaNav(); ?>
         
         <main id="main">
@@ -51,7 +56,8 @@ $guides = $PortfolioC->findone($_GET['id']);
         <script src="js/click-scroll.js"></script>
         <script src="js/vegas.min.js"></script>
         <script src="js/custom.js"></script>
-    </body>
+    <?php basmaFooter(); ?>
+</body>
 </html>
 */
 

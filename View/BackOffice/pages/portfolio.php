@@ -1,4 +1,9 @@
 <?php
+if (!isset($_GET['id']) && !isset($_GET['update']) && !isset($_GET['delete'])) {
+    header('Location: tables.php');
+    exit;
+}
+
 include __DIR__ . '/../../../src/Controller/volntaireC.php';
 
 $PortfolioC = new PortfolioC();

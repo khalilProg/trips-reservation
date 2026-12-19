@@ -14,6 +14,7 @@ if (!isset($_SESSION['id']) || $_SESSION['type']=='user') {
 }
 
 require_once __DIR__ . '/../../../src/Controller/Articlee.php';
+require_once __DIR__ . '/../../../src/Controller/theme.php';
 
 $error = "";
 $theme = null;

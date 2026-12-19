@@ -28,7 +28,8 @@ try {
 
 // Récupération de l'ID du thème
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
-    die("ID de thème invalide ou non spécifié.");
+    header('Location: bib.php');
+    exit;
 }
 $theme_id = (int)$_GET['id'];
 

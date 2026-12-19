@@ -51,16 +51,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     ':amount' => $amount,
                     ':message' => $message
                 ]);
-                $success = "Votre donation a été enregistrée avec succès !";
+                $success = "Votre intention de don a été enregistrée. Aucun paiement n’a été effectué.";
             } catch (PDOException $e) {
                 $error = "Erreur lors de l'enregistrement : " . $e->getMessage();
             }
         }
-        if  (empty($errors)) {
-            // Redirection vers credit.php après un délai de 1 seconde (temps pour l'utilisateur de voir le message)
-            header("Location: credit.php");
-            exit();
-    } 
+
     } 
     else {
         $error = "Veuillez remplir tous les champs obligatoires.";
@@ -107,7 +103,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </script>
 <?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
-<body class="basma basma-public-legacy">
+<body class="basma basma-public-legacy theme-giving">
 <?php basmaNav(); ?>
 <main id="main">
 
@@ -162,5 +158,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </section>
 </main>
 <script src="../BackOffice/assets/js/core/bootstrap.bundle.min.js"></script>
+<?php basmaFooter(); ?>
 </body>
 </html>

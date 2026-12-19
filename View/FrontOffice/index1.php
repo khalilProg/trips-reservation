@@ -228,7 +228,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
 
-<body class="basma basma-public-legacy">
+<body class="basma basma-public-legacy theme-market">
 <?php basmaNav(); ?>
 <main id="main">
 
@@ -787,5 +787,6 @@ document.getElementById('searchInput').addEventListener('input', function() {
 
 
 
-    </body>
+    <?php basmaFooter(); ?>
+</body>
 </html>

@@ -43,7 +43,8 @@ if (isset($_GET['delete_feedback']) && is_numeric($_GET['delete_feedback'])) {
 
 // Récupération de l'ID de l'article
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
-    die("ID d'article invalide ou non spécifié.");
+    header('Location: bib.php');
+    exit;
 }
 $article_id = (int)$_GET['id'];
 

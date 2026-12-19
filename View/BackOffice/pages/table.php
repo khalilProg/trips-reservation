@@ -1,17 +1,3 @@
-<!--
-=========================================================
-* Material Dashboard 3 - v3.2.0
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/material-dashboard
-* Copyright 2024 Creative Tim (https://www.creative-tim.com)
-* Licensed under MIT (https://www.creative-tim.com/license)
-* Coded by Creative Tim
-
-=========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
--->
 <?php
 session_start();
 require_once('../../FrontOffice/session_check.php');
@@ -30,7 +16,7 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 // Include the Commande class
-require_once __DIR__ . '/../../../src/Controller/commande.php';
+require_once __DIR__ . '/../commande.php';
 
 // Database connection settings
 $host = "127.0.0.1";
@@ -135,6 +121,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['success']) && $_GET['su
     echo "<p style='color: green;'>Commande placed successfully! Commande ID: " . htmlspecialchars($_GET['commande_id']) . "</p>";
 }
 ?>
+<!--
+=========================================================
+* Material Dashboard 3 - v3.2.0
+=========================================================
+
+* Product Page: https://www.creative-tim.com/product/material-dashboard
+* Copyright 2024 Creative Tim (https://www.creative-tim.com)
+* Licensed under MIT (https://www.creative-tim.com/license)
+* Coded by Creative Tim
+
+=========================================================
+
+* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+-->
 <!DOCTYPE html>
 <html lang="en">
 
@@ -143,9 +143,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['success']) && $_GET['su
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <link rel="apple-touch-icon" sizes="76x76" href="../assets/img/apple-icon.png">
   <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-  <title>
-    Material Dashboard 3 by Creative Tim
-  </title>
+  <title>Nouvelle commande | Basma</title>
   <!--     Fonts and icons     -->
   <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700,900" />
   <!-- Nucleo Icons -->
@@ -164,12 +162,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['success']) && $_GET['su
 <?php basmaNav(); ?>
 
   <main id="main" class="main-content position-relative max-height-vh-100 h-100 border-radius-lg ">
-    <!DOCTYPE html>
-<html lang="en">
-<head>
+
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Management</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -203,8 +200,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['success']) && $_GET['su
             border-radius: 5px;
         }
     </style>
-</head>
-<body>
+
     <h1>Order Management System</h1>
 
     <!-- Form to create a new order -->

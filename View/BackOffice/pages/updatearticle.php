@@ -29,7 +29,8 @@ try {
 
 // Vérification et récupération de l'ID de l'article
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
-    die("ID de l'article invalide ou non spécifié.");
+    header('Location: bib.php');
+    exit;
 }
 $article_id = (int)$_GET['id'];
 

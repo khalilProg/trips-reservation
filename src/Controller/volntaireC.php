@@ -92,7 +92,7 @@ class VolontaireC
     {
         $sql = "SELECT v.*, 
                 CASE 
-                    WHEN p.id_portfolio IS NOT NULL THEN 1 
+                    WHEN p.id_volontaire IS NOT NULL THEN 1
                     ELSE 0 
                 END AS has_portfolio
             FROM volontaire v
@@ -110,7 +110,7 @@ class VolontaireC
     {
         $sql = "SELECT v.*, 
                     CASE 
-                        WHEN p.id_portfolio IS NOT NULL THEN 1 
+                        WHEN p.id_volontaire IS NOT NULL THEN 1
                         ELSE 0 
                     END AS has_portfolio
                 FROM volontaire v

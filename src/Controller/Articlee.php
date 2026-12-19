@@ -18,8 +18,8 @@ class ArticlesController {
     // Liste des Articles
     public function listArticless() {
         $query = "SELECT a.*, t.titre AS theme_titre 
-                  FROM articless a 
-                  LEFT JOIN themes t ON a.id = t.id";
+                  FROM articles a
+                  LEFT JOIN theme t ON a.id = t.id";
         $stmt = $this->db->prepare($query);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -27,7 +27,7 @@ class ArticlesController {
 
     // Ajouter un Article
     public function addArticles($Articles) {
-        $query = "INSERT INTO Articles (Titre_Articles, Description_Articles, image_Articles, bibliographie, date_crt, archivage, id)
+        $query = "INSERT INTO articles (Titre_article, Description_article, Image_article, bibliographie, date_crt, archivage, id)
                   VALUES (:titre, :description, :image, :bibliographie, NOW(), :archivage, :id)";
         $stmt = $this->db->prepare($query);
 
@@ -43,9 +43,9 @@ class ArticlesController {
 
     // Modifier un Article
     public function updateArticles($Articles) {
-        $query = "UPDATE Articless 
-                  SET Titre_Articles = :titre, Description_Articles = :description, 
-                      image_Articles = :image, bibliographie = :bibliographie, 
+        $query = "UPDATE articles
+                  SET Titre_article = :titre, Description_article = :description,
+                      Image_article = :image, bibliographie = :bibliographie,
                       date_maj = NOW(), archivage = :archivage, 
                       id = :id 
                   WHERE Id_article = :article_id";
@@ -53,7 +53,7 @@ class ArticlesController {
 
         $stmt->bindValue(':article_id', $Articles->getIdArticles());
         $stmt->bindValue(':titre', $Articles->getTitreArticles());
-        $stmt->bindValue(':description', $Articles->getDescriptionArticle());
+        $stmt->bindValue(':description', $Articles->getDescriptionArticles());
         $stmt->bindValue(':image', $Articles->getImageArticles());
         $stmt->bindValue(':bibliographie', $Articles->getBibliographie());
         $stmt->bindValue(':archivage', $Articles->getArchivage(), PDO::PARAM_INT);
@@ -64,7 +64,7 @@ class ArticlesController {
 
     // Supprimer un Article
     public function deleteArticles($Id_Articles) {
-        $query = "DELETE FROM Articless WHERE Id_Articles = :id";
+        $query = "DELETE FROM articles WHERE Id_article = :id";
         $stmt = $this->db->prepare($query);
         $stmt->bindValue(':id', $Id_Articles);
         return $stmt->execute();
@@ -72,7 +72,7 @@ class ArticlesController {
 
     // Obtenir un Article par ID
     public function getArticleById($id) {
-        $sql = "SELECT * FROM Articles WHERE Id_article = :id";
+        $sql = "SELECT * FROM articles WHERE Id_article = :id";
         try {
             $query = $this->db->prepare($sql);
             $query->bindValue(':id', $id, PDO::PARAM_INT);
@@ -86,7 +86,7 @@ class ArticlesController {
     // Obtenir des Articles par thème
     public function getArticlessByTheme($id)
     {
-        $sql = "SELECT * FROM Articles WHERE id = :id        AND archivage = 1";
+        $sql = "SELECT * FROM articles WHERE id = :id        AND archivage = 1";
 ;
         $db = config::getConnexion();
         $query = $db->prepare($sql);

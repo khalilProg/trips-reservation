@@ -26,4 +26,13 @@ The public catalog shows remaining seats from MySQL. Choose a destination to pre
 - `src/View` contains shared layout code.
 - `config` contains the database connection.
 - `View/FrontOffice` and `View/BackOffice` contain browser entry points and their assets. Existing front-office URLs are preserved. Apache redirects the older `Backoffice` spelling.
+- `View/LegacyAssets` holds compatibility styles and scripts. The app uses the shared Basma stylesheet for navigation and page styles.
 - `docker` contains Apache configuration and local fixtures.
+
+For the original library, shop, guides and donation pages, also load the optional module schema:
+
+```sh
+docker compose exec -T database mysql -uroot emprunt < docker/modules.sql
+```
+
+The local demo supports browsing those modules. It does not collect payment card details.

@@ -175,8 +175,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <script src="controle_motdepasse_oublie.js"></script>
 <?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
-<body class="basma basma-public-legacy">
+<body class="basma basma-public-legacy theme-account">
 <?php basmaNav(); ?>
+<div id="main"></div>
     <div class="container">
         <?php if ($message): ?>
             <div class="message <?php echo $message_type; ?>">
@@ -198,5 +199,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </div>
         </div>
     </div>
+<?php basmaFooter(); ?>
 </body>
 </html>

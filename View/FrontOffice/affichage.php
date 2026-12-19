@@ -76,9 +76,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['article_id']) && isse
 if (isset($_GET['theme_id'])) {
     $theme_id = $_GET['theme_id'];
     $theme = $themeController->getThemeById($theme_id);
+    if (!$theme) {
+        header('Location: index1.php#section_3');
+        exit;
+    }
     $articles = $articlesController->getArticlessByTheme($theme_id);
 } else {
-    echo "Aucun thème sélectionné.";
+    header('Location: index1.php#section_3');
     exit;
 }
 ?>
@@ -443,7 +447,7 @@ button {
     </style>
 <?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
-<body class="basma basma-public-legacy">
+<body class="basma basma-public-legacy theme-library">
 <?php basmaNav(); ?>
     <!-- Ajouter la div pour l'alerte au début du body -->
     <div id="alertPopup" class="alert-popup"></div>
@@ -708,5 +712,6 @@ document.addEventListener('hidden.bs.modal', function () {
 });
 </script>
 
+<?php basmaFooter(); ?>
 </body>
 </html>

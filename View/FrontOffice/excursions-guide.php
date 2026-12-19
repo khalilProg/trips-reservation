@@ -43,7 +43,7 @@ if (!isset($_SESSION['id'])) {
     <?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
 
-    <body class="basma basma-public-legacy">
+    <body class="basma basma-public-legacy theme-journal">
 <?php basmaNav(); ?>
 
             <main id="main">
@@ -520,5 +520,6 @@ if (!isset($_SESSION['id'])) {
         <script src="js/custom.js"></script>
         <script src="js/ContactFormControl.js"></script>
 
-    </body>
+    <?php basmaFooter(); ?>
+</body>
 </html>

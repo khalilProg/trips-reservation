@@ -42,7 +42,7 @@ Bootstrap 5 HTML CSS Template
     <?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
     
-    <body class="basma basma-public-legacy">
+    <body class="basma basma-public-legacy theme-fares">
 <?php basmaNav(); ?>
 
             <main id="main">
@@ -1283,5 +1283,6 @@ Bootstrap 5 HTML CSS Template
         <script src="js/vegas.min.js"></script>
         <script src="js/custom.js"></script>
 
-    </body>
+    <?php basmaFooter(); ?>
+</body>
 </html>

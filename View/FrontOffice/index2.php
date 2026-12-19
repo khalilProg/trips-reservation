@@ -55,7 +55,7 @@ $guides=$PortfolioC->read();
     <?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
     
-    <body class="basma basma-public-legacy">
+    <body class="basma basma-public-legacy theme-guides">
 <?php basmaNav(); ?>
 
             <main id="main">
@@ -80,7 +80,7 @@ $guides=$PortfolioC->read();
                                     A propos
                                 </a>
 
-                                <a class="btn custom-btn smoothscroll me-2 mb-2" href="#section_3"><strong>Excursion</strong></a>
+                                <a class="btn custom-btn smoothscroll me-2 mb-2" href="index.php"><strong>Excursions</strong></a>
                             </div>
 
                         </div>
@@ -376,5 +376,6 @@ $guides=$PortfolioC->read();
         <script src="js/vegas.min.js"></script>
         <script src="js/custom.js"></script>
 
-    </body>
+    <?php basmaFooter(); ?>
+</body>
 </html>

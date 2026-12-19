@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 require_once('../../FrontOffice/session_check.php');
@@ -65,7 +64,7 @@ if (!isset($_SESSION['id']) || $_SESSION['type']=='user') {
     }
     ?>
 <?php    
-require_once __DIR__ . '/../../../src/Controller/commande.php'; // Include the Commande class
+require_once __DIR__ . '/../commande.php'; // Include the Commande class
 
 // Database connection
 try {
@@ -148,9 +147,7 @@ a:hover {
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <link rel="apple-touch-icon" sizes="76x76" href="../assets/img/apple-icon.png">
   <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-  <title>
-    Material Dashboard 3 by Creative Tim
-  </title>
+  <title>Boutique et commandes | Basma</title>
   <!--     Fonts and icons     -->
   <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700,900" />
   <!-- Nucleo Icons -->
@@ -192,12 +189,11 @@ a:hover {
             <div class="card-header pb-0" style=' width: 60vw; '>
               <div class="row">
                
-                <!DOCTYPE html>
-<html lang="en">
-<head>
+
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -229,8 +225,7 @@ a:hover {
         }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body>
+
     <h1>Dashboard</h1>
     <div class="dashboard-container">
         <div class="top-charts">
@@ -481,8 +476,8 @@ displayTotalCost();
 
         init();
     </script>
-</body>
-</html>
+
+
 
 
 

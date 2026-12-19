@@ -143,7 +143,7 @@ if (!empty($searchTerm)) {
     </style>
 <?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
-<body class="basma basma-public-legacy">
+<body class="basma basma-public-legacy theme-library">
 <?php basmaNav(); ?>
     <main id="main">
         <div class="container mt-4">
@@ -206,5 +206,6 @@ if (!empty($searchTerm)) {
     <script src="js/click-scroll.js"></script>
     <script src="js/vegas.min.js"></script>
     <script src="js/custom.js"></script>
+<?php basmaFooter(); ?>
 </body>
 </html> 

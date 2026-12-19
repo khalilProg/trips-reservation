@@ -307,9 +307,9 @@ $conn->close();
     </style>
 <?php require_once __DIR__ . '/../../src/View/Layout.php'; basmaLegacyAssets(); ?>
 </head>
-<body class="basma basma-public-legacy">
+<body class="basma basma-public-legacy theme-cart">
 <?php basmaNav(); ?>
-<div class="container">
+<div class="container" id="main">
     <?php if (count($products) > 0) : ?>
         <h2>Cart Items</h2>
         <table>
@@ -508,5 +508,6 @@ $conn->close();
         }
     </script>
 </div>
+<?php basmaFooter(); ?>
 </body>
 </html>
